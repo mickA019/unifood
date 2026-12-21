@@ -1,0 +1,127 @@
+<!-- PANTALLA INICIAR SESIÓN - UNIFOOD (iniciarsesion.html) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - UniFood</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- NAVBAR SIMPLE PARA VOLVER AL INICIO -->
+    <nav class="navbar navbar-light bg-white border-bottom shadow-sm">
+        <div class="container">
+            <a href="index.html" class="btn btn-light border-0 d-flex align-items-center gap-2 fw-semibold small text-dark">
+                <i class="bi bi-arrow-left"></i> Volver al inicio
+            </a>
+            <span class="fw-bold" style="color: #E65100;">UNIFOOD</span>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL MOBILE-FIRST -->
+    <main class="container my-auto py-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+                <div class="card border-0 rounded-4 shadow-sm overflow-hidden bg-white">
+                    
+                    <!-- Barra superior decorativa naranja -->
+                    <div class="py-2 text-center" style="background-color: #FFF8E1; border-bottom: 1px solid #FFE0B2;">
+                        <span class="fw-bold small" style="color: #E65100;">Acceso a Plataforma Universitaria</span>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <!-- Cuadro reservado para LOGO.PNG -->
+                        <div class="text-center mb-3">
+                            <div class="mx-auto rounded-4 d-flex flex-column align-items-center justify-content-center p-2 mb-1" 
+                                 style="width: 96px; height: 96px; background-color: #FFF8E1; border: 2px dashed #FF6F00;">
+                                <img src="logo.png" alt="Logo UniFood" class="img-fluid" style="max-height: 75px;" 
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="small fw-semibold text-muted" style="display: none; font-size: 0.7rem;">logo.png</span>
+                            </div>
+                            <span class="fw-bold small" style="color: #E65100;">UniFood</span>
+                        </div>
+
+                        <!-- Botones de Rol (Vinculados a tablas distintas en la BD) -->
+                        <div class="row g-2 mb-4 p-1 rounded-3" style="background-color: #FFF3E0;" role="group" aria-label="Tipo de usuario">
+                            <div class="col-6">
+                                <button type="button" id="btnRolEstudiante" class="btn w-100 fw-bold small py-2 rounded-2 text-white shadow-sm" style="background-color: #E65100;">
+                                    Estudiante
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" id="btnRolAdmin" class="btn w-100 fw-semibold small py-2 rounded-2 text-dark bg-transparent border-0">
+                                    Administrador de local
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Título y Subtítulo -->
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <h1 class="h3 fw-bold text-dark mb-0">Iniciar sesión</h1>
+                        </div>
+                        <p class="small text-muted mb-4">¡Hola! Me alegro de verte de nuevo.</p>
+
+                        <!-- Formulario Iniciar Sesión -->
+                        <form id="formSignIn">
+                            <input type="hidden" id="loginTipoUsuario" name="tipo_usuario" value="estudiante">
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small mb-1" style="color: #E65100;">Correo electrónico</label>
+                                <input type="email" class="form-control border-0 border-bottom rounded-0 px-0 shadow-none" placeholder="ejemplo@correo.com" required>
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label fw-bold small mb-1" style="color: #E65100;">Contraseña</label>
+                                <div class="input-group border-bottom">
+                                    <input type="password" id="loginPassword" class="form-control border-0 rounded-0 px-0 shadow-none" placeholder="••••••••••••" required>
+                                    <button class="btn border-0 text-muted px-2" type="button" id="toggleLoginPass" aria-label="Mostrar contraseña">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <a href="#" class="small text-muted text-decoration-none">¿Olvidaste tu contraseña?</a>
+                            </div>
+
+                            <!-- Botón Naranja Principal Iniciar sesión -->
+                            <button type="submit" class="btn w-100 text-white fw-bold py-2 rounded-3 shadow-sm mb-3" style="background: linear-gradient(135deg, #FF6F00 0%, #E65100 100%);">
+                                Iniciar sesión
+                            </button>
+                        </form>
+
+                        <!-- Separador "o" -->
+                        <div class="text-center text-muted small my-2">o</div>
+
+                        <!-- Botones Redes Sociales -->
+                        <div class="d-flex gap-2 mb-4">
+                            <button type="button" class="btn btn-light border w-50 py-2 d-flex align-items-center justify-content-center gap-2 fw-semibold small rounded-3">
+                                <i class="bi bi-google text-danger"></i> Google
+                            </button>
+                            <button type="button" class="btn text-white w-50 py-2 d-flex align-items-center justify-content-center gap-2 fw-semibold small rounded-3" style="background-color: #3B5998;">
+                                <i class="bi bi-facebook"></i> Facebook
+                            </button>
+                        </div>
+
+                        <!-- Enlace hacia registro.html -->
+                        <div class="text-center small">
+                            <span class="text-muted">¿No tienes cuenta?</span>
+                            <a href="registro.html" class="fw-bold text-decoration-none ms-1" style="color: #E65100;">Registrarme</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Archivo JS personalizado -->
+    <script src="app.js"></script>
+</body>
+</html>

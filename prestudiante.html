@@ -1,0 +1,528 @@
+<!-- PANTALLA DEL ESTUDIANTE - UNIFOOD (pestudiante.html) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniFood - Panel del Estudiante</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .plato-thumb {
+            width: 84px;
+            height: 84px;
+            object-fit: cover;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="bg-light pb-5">
+
+    <!-- NAVBAR SUPERIOR CON LOGO.PNG Y UNIFOOD -->
+    <nav class="navbar navbar-light bg-white border-bottom sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-5 m-0" href="index.html" style="color: #E65100; letter-spacing: 0.5px;">
+                <span class="rounded-2 d-inline-flex align-items-center justify-content-center p-1"
+                      style="width: 36px; height: 36px; background-color: #FFF8E1; border: 2px dashed #FF6F00;">
+                    <img src="logo.png" alt="Logo UniFood" class="img-fluid" style="max-height: 26px;"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                    <span class="fw-bold" style="display: none; font-size: 0.65rem; color: #E65100;">logo.png</span>
+                </span>
+                <span>UNIFOOD</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge rounded-pill px-3 py-2" style="background-color: #FFF3E0; color: #E65100;">Estudiante</span>
+                <a href="index.html" class="btn btn-outline-dark btn-sm rounded-pill px-3">Salir</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SALUDO PERSONALIZADO DEL ESTUDIANTE -->
+    <section class="py-3 border-bottom" style="background-color: #FFF8E1; border-color: #FFE0B2 !important;">
+        <div class="container">
+            <h1 id="saludoEstudiante" class="h4 fw-bold text-dark mb-0">¡Hola! nombre_usuario</h1>
+            <p class="small text-muted mb-0">Encuentra tu comida cerca del campus y reserva sin hacer filas.</p>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container py-4">
+
+        <!-- VISTA PRINCIPAL (Filtros + Platos + Locales) -->
+        <div id="seccionPrincipal">
+
+            <!-- BLOQUE DE FILTROS: ¿QUÉ SE TE ANTOJA HOY? -->
+            <div class="card border-0 rounded-4 shadow-sm p-3 p-md-4 mb-4 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h6 fw-bold text-dark mb-0 text-uppercase">¿Qué se te antoja hoy?</h2>
+                    <button type="button" id="btnLimpiarFiltros" class="btn btn-dark btn-sm rounded-pill px-3">
+                        <i class="bi bi-eraser me-1"></i>Limpiar Filtros
+                    </button>
+                </div>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-md-5">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-search"></i></span>
+                            <input type="text" id="inputBuscarPlato" class="form-control border-start-0" placeholder="Buscar plato o local...">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <select id="selectCategoria" class="form-select form-select-sm" aria-label="Categoría">
+                            <option value="" selected>Categoría</option>
+                            <option value="Almuerzos">Almuerzos</option>
+                            <option value="Snacks">Snacks</option>
+                            <option value="Bebidas">Bebidas</option>
+                            <option value="Postres">Postres</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <select id="selectCalificacion" class="form-select form-select-sm" aria-label="Calificación">
+                            <option value="" selected>Calificación</option>
+                            <option value="4.5">4.5+ estrellas</option>
+                            <option value="4.0">4.0+ estrellas</option>
+                            <option value="3.0">3.0+ estrellas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Precio máximo + Botón Buscar -->
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-8">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="rangoPrecio" class="form-label small fw-semibold text-dark mb-0">Precio máximo</label>
+                            <span id="valorPrecioMax" class="badge rounded-pill text-white" style="background-color: #E65100;">$5.00</span>
+                        </div>
+                        <input type="range" class="form-range" id="rangoPrecio" min="1" max="15" step="0.5" value="5">
+                    </div>
+                    <div class="col-12 col-md-4 d-grid">
+                        <button type="button" id="btnAplicarFiltros" class="btn text-white fw-bold btn-sm py-2 rounded-3" style="background-color: #E65100;">
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN PLATOS -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 fw-bold text-dark mb-0">Platos</h2>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="d-none d-sm-flex gap-1">
+                            <span class="badge rounded-pill text-bg-secondary">Categoría</span>
+                            <span class="badge rounded-pill text-bg-secondary">Precio</span>
+                            <span class="badge rounded-pill text-bg-secondary">Plato</span>
+                        </div>
+                        <button type="button" id="btnCompararPlatos" class="btn btn-outline-dark btn-sm rounded-3 fw-semibold px-3">
+                            Comparar
+                        </button>
+                    </div>
+                </div>
+
+                <div id="contenedorPlatos" class="row g-3">
+                    <!-- Plato 1 -->
+                    <div class="col-12 col-md-6 tarjeta-plato" data-nombre="almuerzo ejecutivo pollo" data-categoria="Almuerzos" data-precio="3.50" data-rating="4.6">
+                        <div class="card border rounded-4 shadow-sm h-100 bg-white">
+                            <div class="card-body p-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80"
+                                         alt="Almuerzo Ejecutivo"
+                                         class="plato-thumb border shadow-sm">
+
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-start mb-1">
+                                            <span class="badge rounded-pill text-bg-secondary">Sabor del Campus</span>
+                                            <span class="small fw-semibold text-warning"><i class="bi bi-star-fill"></i> 4.6</span>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between align-items-baseline mb-1">
+                                            <h3 class="h6 fw-bold text-dark mb-0 plato-titulo">Almuerzo Ejecutivo</h3>
+                                            <span class="fw-bold fs-6 plato-precio" style="color: #E65100;">$3.50</span>
+                                        </div>
+
+                                        <p class="small text-muted mb-2 plato-desc">Sopa del día, arroz, menestra, pollo asado y jugo natural.</p>
+
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="badge rounded-pill text-white plato-stock" style="background-color: #212529;">Disponible: 12</span>
+                                            <span class="badge rounded-pill text-bg-secondary plato-cat">Almuerzos</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-2 mt-3">
+                                    <button type="button"
+                                            class="btn btn-light border fw-semibold flex-grow-1 rounded-3 btn-reservar"
+                                            data-local="Sabor del Campus"
+                                            data-plato="Almuerzo Ejecutivo"
+                                            data-desc="Sopa del día, arroz, menestra, pollo asado y jugo natural."
+                                            data-precio="3.50"
+                                            data-stock="12"
+                                            data-categoria="Almuerzos"
+                                            data-imagen="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalConfirmarPedido">
+                                        Reservar
+                                    </button>
+                                    <button type="button"
+                                            class="btn btn-outline-danger rounded-3 px-3 btn-favorito"
+                                            data-tipo="plato"
+                                            data-titulo="Almuerzo Ejecutivo"
+                                            data-local="Sabor del Campus"
+                                            data-precio="$3.50"
+                                            data-desc="Sopa del día, arroz, menestra, pollo asado y jugo natural."
+                                            data-stock="Disponible: 12"
+                                            data-categoria="Almuerzos"
+                                            data-imagen="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80"
+                                            aria-label="Guardar favorito">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plato 2 -->
+                    <div class="col-12 col-md-6 tarjeta-plato" data-nombre="empanadas queso cafe snack" data-categoria="Snacks" data-precio="2.00" data-rating="4.2">
+                        <div class="card border rounded-4 shadow-sm h-100 bg-white">
+                            <div class="card-body p-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=200&q=80"
+                                         alt="Combo Empanadas + Café"
+                                         class="plato-thumb border shadow-sm">
+
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-start mb-1">
+                                            <span class="badge rounded-pill text-bg-secondary">Cafetería Central</span>
+                                            <span class="small fw-semibold text-warning"><i class="bi bi-star-fill"></i> 4.2</span>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between align-items-baseline mb-1">
+                                            <h3 class="h6 fw-bold text-dark mb-0 plato-titulo">Combo Empanadas + Café</h3>
+                                            <span class="fw-bold fs-6 plato-precio" style="color: #E65100;">$2.00</span>
+                                        </div>
+
+                                        <p class="small text-muted mb-2 plato-desc">Dos empanadas recién horneadas de queso con café pasado caliente.</p>
+
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="badge rounded-pill text-white plato-stock" style="background-color: #212529;">Disponible: 20</span>
+                                            <span class="badge rounded-pill text-bg-secondary plato-cat">Snacks</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-2 mt-3">
+                                    <button type="button"
+                                            class="btn btn-light border fw-semibold flex-grow-1 rounded-3 btn-reservar"
+                                            data-local="Cafetería Central"
+                                            data-plato="Combo Empanadas + Café"
+                                            data-desc="Dos empanadas recién horneadas de queso con café pasado caliente."
+                                            data-precio="2.00"
+                                            data-stock="20"
+                                            data-categoria="Snacks"
+                                            data-imagen="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalConfirmarPedido">
+                                        Reservar
+                                    </button>
+                                    <button type="button"
+                                            class="btn btn-outline-danger rounded-3 px-3 btn-favorito"
+                                            data-tipo="plato"
+                                            data-titulo="Combo Empanadas + Café"
+                                            data-local="Cafetería Central"
+                                            data-precio="$2.00"
+                                            data-desc="Dos empanadas recién horneadas de queso con café pasado caliente."
+                                            data-stock="Disponible: 20"
+                                            data-categoria="Snacks"
+                                            data-imagen="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=200&q=80"
+                                            aria-label="Guardar favorito">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN LOCALES -->
+            <div class="mb-4">
+                <h2 class="h5 fw-bold text-dark mb-3">Locales</h2>
+
+                <div class="row g-3">
+                    <!-- Local 1 -->
+                    <div class="col-12 col-md-6">
+                        <div class="card border rounded-4 shadow-sm bg-white h-100">
+                            <div class="card-body p-3 d-flex flex-column justify-content-between">
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <div class="ratio ratio-1x1 rounded-3 overflow-hidden border shadow-sm flex-shrink-0" style="width: 76px;">
+                                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=200&q=80"
+                                             alt="Comedor El Fogón"
+                                             class="w-100 h-100 object-fit-cover">
+                                    </div>
+
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-start mb-1">
+                                            <h3 class="h6 fw-bold text-decoration-underline text-dark mb-0">Comedor El Fogón</h3>
+                                            <button type="button"
+                                                    class="btn btn-link text-danger p-0 btn-favorito"
+                                                    data-tipo="local"
+                                                    data-titulo="Comedor El Fogón"
+                                                    data-desc="Menús caseros rápidos junto a la puerta principal."
+                                                    data-estado="Disponible: Abierto"
+                                                    data-tiempo="3 min"
+                                                    data-imagen="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=200&q=80"
+                                                    aria-label="Guardar local favorito">
+                                                <i class="bi bi-heart fs-5"></i>
+                                            </button>
+                                        </div>
+
+                                        <p class="small text-muted text-decoration-underline mb-2">Menús caseros rápidos junto a la puerta principal.</p>
+
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <span class="small fw-semibold text-dark">4.5</span>
+                                            <span class="text-warning small">
+                                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                                            </span>
+                                        </div>
+
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="badge rounded-pill text-white" style="background-color: #212529;">Disponible: Abierto</span>
+                                            <span class="badge rounded-pill text-bg-secondary">3 min</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn btn-light border w-100 fw-semibold rounded-3 btn-ver-local" data-local="Comedor El Fogón" data-horario="08:00 - 17:00">
+                                    VER
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Local 2 -->
+                    <div class="col-12 col-md-6">
+                        <div class="card border rounded-4 shadow-sm bg-white h-100">
+                            <div class="card-body p-3 d-flex flex-column justify-content-between">
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <div class="ratio ratio-1x1 rounded-3 overflow-hidden border shadow-sm flex-shrink-0" style="width: 76px;">
+                                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=200&q=80"
+                                             alt="Snack & Jugos La U"
+                                             class="w-100 h-100 object-fit-cover">
+                                    </div>
+
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-start mb-1">
+                                            <h3 class="h6 fw-bold text-decoration-underline text-dark mb-0">Snack &amp; Jugos La U</h3>
+                                            <button type="button"
+                                                    class="btn btn-link text-danger p-0 btn-favorito"
+                                                    data-tipo="local"
+                                                    data-titulo="Snack & Jugos La U"
+                                                    data-desc="Batidos naturales, sándwiches y snacks entre clases."
+                                                    data-estado="Disponible: Abierto"
+                                                    data-tiempo="5 min"
+                                                    data-imagen="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=200&q=80"
+                                                    aria-label="Guardar local favorito">
+                                                <i class="bi bi-heart fs-5"></i>
+                                            </button>
+                                        </div>
+
+                                        <p class="small text-muted text-decoration-underline mb-2">Batidos naturales, sándwiches y snacks entre clases.</p>
+
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <span class="small fw-semibold text-dark">4.8</span>
+                                            <span class="text-warning small">
+                                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                            </span>
+                                        </div>
+
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="badge rounded-pill text-white" style="background-color: #212529;">Disponible: Abierto</span>
+                                            <span class="badge rounded-pill text-bg-secondary">5 min</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn btn-light border w-100 fw-semibold rounded-3 btn-ver-local" data-local="Snack & Jugos La U" data-horario="07:30 - 19:00">
+                                    VER
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA SECUNDARIA: MAPA -->
+        <div id="seccionMapa" class="d-none">
+            <div class="card border-0 rounded-4 shadow-sm p-4 bg-white text-center">
+                <h2 class="h5 fw-bold mb-2" style="color: #E65100;"><i class="bi bi-geo-alt-fill me-2"></i>Mapa de Locales Cercanos</h2>
+                <p class="small text-muted mb-3">Ubicaciones cercanas al campus universitario.</p>
+                <div class="rounded-3 p-5" style="background-color: #FFF8E1; border: 2px dashed #FF6F00;">
+                    <p class="fw-bold text-dark mb-1">Comedor El Fogón (3 min)</p>
+                    <p class="small text-muted mb-3">Snack &amp; Jugos La U (5 min)</p>
+                    <button type="button" class="btn btn-sm text-white rounded-pill px-4" style="background-color: #E65100;" onclick="document.getElementById('navPrincipal').click()">
+                        Volver a Principal
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA SECUNDARIA: FAVORITOS -->
+        <div id="seccionFavoritos" class="d-none">
+            <div class="card border-0 rounded-4 shadow-sm p-4 bg-white">
+                <h2 class="h5 fw-bold mb-3" style="color: #E65100;"><i class="bi bi-heart-fill me-2"></i>Mis Favoritos</h2>
+                <ul id="listaFavoritos" class="list-group list-group-flush">
+                    <li class="list-group-item text-muted small">Aún no has marcado platos o locales como favoritos.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- VISTA SECUNDARIA: PEDIDOS -->
+        <div id="seccionPedidos" class="d-none">
+            <div class="card border-0 rounded-4 shadow-sm p-4 bg-white">
+                <h2 class="h5 fw-bold mb-3" style="color: #E65100;"><i class="bi bi-bag-check-fill me-2"></i>Mis Pedidos</h2>
+                <ul id="listaPedidos" class="list-group list-group-flush">
+                    <li class="list-group-item text-muted small">Aún no has confirmado ningún pedido.</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL CONFIRMAR PEDIDO (SE ABRE AL DAR CLIC EN "RESERVAR")          -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="modalConfirmarPedido" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+            <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+
+                <!-- Encabezado -->
+                <div class="d-flex justify-content-between align-items-center px-4 py-3" style="background-color: #FFF8E1; border-bottom: 1px solid #FFE0B2;">
+                    <span class="fw-bold" style="color: #E65100;">UNIFOOD</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <h2 class="h5 fw-bold text-center text-dark text-uppercase mb-3">CONFIRMAR PEDIDO</h2>
+
+                    <!-- Tarjeta resumen del plato -->
+                    <div class="card border rounded-4 p-3 mb-3 bg-light">
+                        <div class="mb-2">
+                            <span id="pedidoNombreLocal" class="badge rounded-pill text-bg-secondary">nombre_local</span>
+                        </div>
+
+                        <div class="rounded-3 mb-3 d-flex align-items-center justify-content-center overflow-hidden" style="height: 150px; background-color: #E9ECEF;">
+                            <img id="pedidoImagenPlato" src="" alt="Imagen del plato" class="w-100 h-100 object-fit-cover">
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-baseline mb-1">
+                            <h3 id="pedidoNombrePlato" class="h6 fw-bold text-dark mb-0">nombre_plato</h3>
+                            <span id="pedidoPrecioUnitario" class="fw-bold fs-6" style="color: #E65100;">$0.00</span>
+                        </div>
+
+                        <p id="pedidoDescripcionPlato" class="small text-muted mb-2">Descripcion_plato</p>
+
+                        <div class="d-flex gap-2">
+                            <span id="pedidoStockPlato" class="badge rounded-pill text-white" style="background-color: #212529;">Stock: --</span>
+                            <span id="pedidoCategoriaPlato" class="badge rounded-pill text-bg-secondary">Categoría</span>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de indicaciones del pedido -->
+                    <form id="formConfirmarPedido">
+                        <div class="mb-3">
+                            <label for="selectCantidad" class="form-label small fw-semibold text-dark">Cantidad</label>
+                            <select id="selectCantidad" class="form-select" required>
+                                <option value="1" selected>1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="selectHorarioRetiro" class="form-label small fw-semibold text-dark">Horario de retiro aprox</label>
+                            <select id="selectHorarioRetiro" class="form-select" required>
+                                <option value="" selected disabled>Selecciona un horario</option>
+                                <option value="12:00 - 12:15">12:00 - 12:15</option>
+                                <option value="12:30 - 12:45">12:30 - 12:45</option>
+                                <option value="13:00 - 13:15">13:00 - 13:15</option>
+                                <option value="13:30 - 13:45">13:30 - 13:45</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="selectModoPago" class="form-label small fw-semibold text-dark">Modo de pago</label>
+                            <select id="selectModoPago" class="form-select" required>
+                                <option value="" selected disabled>Selecciona modo de pago</option>
+                                <option value="Transferencia">Transferencia</option>
+                                <option value="Efectivo al retirar">Efectivo al retirar</option>
+                                <option value="DeUna / Billetera">DeUna / Billetera</option>
+                            </select>
+                        </div>
+
+                        <!-- Cuadro CANTIDAD TOTAL -->
+                        <div class="border rounded-3 p-3 mb-3 d-flex justify-content-between align-items-center bg-white">
+                            <span class="fw-bold text-uppercase small text-dark">CANTIDAD TOTAL:</span>
+                            <span id="cantidadTotalTexto" class="fw-bold fs-5" style="color: #E65100;">$0.00</span>
+                        </div>
+
+                        <!-- Input oculto para subir comprobante -->
+                        <input type="file" id="inputComprobante" class="d-none" accept="image/*,.pdf">
+                        <div id="nombreComprobante" class="small text-success fw-semibold text-center mb-2"></div>
+
+                        <!-- Botón Subir Comprobante -->
+                        <button type="button" id="btnSubirComprobante" class="btn btn-secondary w-100 fw-bold py-2 rounded-3 mb-2">
+                            Subir Comprobante
+                        </button>
+
+                        <!-- Botón Confirmar pedido -->
+                        <button type="submit" class="btn w-100 text-white fw-bold py-2 rounded-3 shadow-sm" style="background: linear-gradient(135deg, #FF6F00 0%, #E65100 100%);">
+                            Confirmar Pedido
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRA INFERIOR DE NAVEGACIÓN (BOTONES) -->
+    <nav class="navbar fixed-bottom bg-white border-top shadow p-0">
+        <div class="container-fluid px-0">
+            <div class="row g-0 w-100 text-center">
+                <div class="col-3">
+                    <button type="button" data-destino="prestudiante.html" class="btn btn-nav-estudiante w-100 rounded-0 py-2 text-white fw-semibold" style="background-color: #212529; font-size: 0.72rem;">
+                        <i class="bi bi-house-door-fill d-block fs-6"></i>PRINCIPAL
+                    </button>
+                </div>
+                <div class="col-3">
+                    <button type="button" data-destino="mestudiante.html" class="btn btn-nav-estudiante btn-light w-100 rounded-0 py-2 text-dark fw-semibold" style="font-size: 0.72rem;">
+                        <i class="bi bi-geo-alt d-block fs-6"></i>MAPA
+                    </button>
+                </div>
+                <div class="col-3">
+                    <button type="button" data-destino="festudiante.html" class="btn btn-nav-estudiante btn-light w-100 rounded-0 py-2 text-dark fw-semibold" style="font-size: 0.72rem;">
+                        <i class="bi bi-heart d-block fs-6"></i>FAVORITOS
+                    </button>
+                </div>
+                <div class="col-3">
+                    <button type="button" data-destino="peestudiante.html" class="btn btn-nav-estudiante btn-light w-100 rounded-0 py-2 text-dark fw-semibold" style="font-size: 0.72rem;">
+                        <i class="bi bi-bag d-block fs-6"></i>PEDIDOS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Archivo JS -->
+    <script src="app.js"></script>
+</body>
+</html>
